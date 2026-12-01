@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Christmas Chronicle of the North &amp; the High Seas (1726)</title>
+  <!-- Google Fonts for 1700s / Historical Script & Fell Types -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Pinyon+Script&family=Tangerine:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background-color: #2b2118;
+      background-image: radial-gradient(circle at center, #3d2e22 0%, #1c150f 100%);
+      font-family: 'IM Fell DW Pica', Georgia, serif;
+      color: #2e1d0f;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    /* Aged Parchment Sheet */
+    .parchment {
+      position: relative;
+      max-width: 820px;
+      width: 100%;
+      padding: 65px 75px;
+      background-color: #e8d5b5;
+      background-image:
+        radial-gradient(ellipse at center, rgba(255, 248, 231, 0.45) 0%, rgba(196, 164, 118, 0.45) 75%, rgba(128, 92, 52, 0.75) 100%),
+        repeating-linear-gradient(0deg, rgba(139, 90, 43, 0.03) 0px, rgba(139, 90, 43, 0.03) 1px, transparent 1px, transparent 4px);
+      box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.75),
+        inset 0 0 80px rgba(101, 67, 33, 0.55),
+        inset 0 0 20px rgba(62, 39, 18, 0.4);
+      border: 1px solid #9c7a54;
+      border-radius: 3px;
+    }
+
+    /* Decorative Inner Double Border */
+    .parchment::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      border: 2px double rgba(74, 47, 24, 0.45);
+      pointer-events: none;
+    }
+
+    /* Title Styling in 1700s Quill Script */
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+      border-bottom: 1px solid rgba(74, 47, 24, 0.35);
+      padding-bottom: 22px;
+    }
+
+    h1 {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 3.4rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 10px 0;
+      color: #241409;
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.3);
+    }
+
+    .subtitle {
+      font-family: 'IM Fell DW Pica', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+      color: #4a2c16;
+      margin: 0;
+    }
+
+    /* Story Text in Flowing 18th-Century Script */
+    .story-content {
+      font-family: 'Tangerine', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #26160a;
+      text-align: justify;
+    }
+
+    .story-content p {
+      margin: 0 0 22px 0;
+      text-indent: 1.5em;
+    }
+
+    .story-content p:first-of-type {
+      text-indent: 0;
+    }
+
+    /* Illuminated Drop Cap for First Letter */
+    .story-content p:first-of-type::first-letter {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 4.8rem;
+      float: left;
+      line-height: 0.75;
+      padding-right: 12px;
+      padding-top: 6px;
+      color: #5c1e16;
+    }
+
+    /* Inline Sepia Illustrations Blended onto Parchment */
+    .illustration {
+      width: 250px;
+      margin: 10px 0 18px 0;
+      padding: 8px;
+      border: 1px solid rgba(92, 58, 33, 0.4);
+      background: rgba(219, 194, 154, 0.35);
+      box-shadow: 2px 3px 8px rgba(46, 29, 15, 0.25);
+      text-align: center;
+    }
+
+    .illustration.right {
+      float: right;
+      margin-left: 26px;
+    }
+
+    .illustration.left {
+      float: left;
+      margin-right: 26px;
+    }
+
+    .illustration img {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* Sepia tone + multiply blend so white sketch background melts into parchment */
+      filter: sepia(88%) contrast(108%) brightness(93%);
+      mix-blend-mode: multiply;
+    }
+
+    .caption {
+      font-family: 'IM Fell DW Pica', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #4a2c16;
+      margin-top: 6px;
+      line-height: 1.2;
+    }
+
+    .ending {
+      text-align: center !important;
+      text-indent: 0 !important;
+      font-family: 'Pinyon Script', cursive;
+      font-size: 2.8rem;
+      color: #5c1e16;
+      margin-top: 32px !important;
+      padding-top: 16px;
+      border-top: 1px solid rgba(74, 47, 24, 0.35);
+    }
+
+    /* Clearfix for floated images */
+    .clearfix::after {
+      content: "";
+      clear: both;
+      display: table;
+    }
+
+    @media (max-width: 650px) {
+      .parchment {
+        padding: 40px 28px;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      .story-content {
+        font-size: 1.85rem;
+      }
+      .illustration.right,
+      .illustration.left {
+        float: none;
+        margin: 20px auto;
+        width: 85%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="parchment">
+    <header>
+      <h1>A Christmas Chronicle<br>of the North &amp; the High Seas</h1>
+      <p class="subtitle">Anno Domini 1726</p>
+    </header>
+
+    <div class="story-content clearfix">
+      <p>In the winter of 1726, a crew of Santa’s most adventurous elves set sail for the warm waters of the Caribbean. Their mission was simple: gather rare mahogany wood, sweet vanilla beans, and bright tropical dyes to bring back to the North Pole for that year’s Christmas toys.</p>
+
+      <p>With their wooden schooner, <em>The Candy Cane</em>, packed to the brim, elf Captain Frost turned the wheel north. But just as they cleared the islands, the sky darkened. A monstrous hurricane roared to life, tossing the little ship like a cork before slamming it onto the sandy shores of a fog-shrouded, uncharted island.</p>
+
+      <p>The elves scrambled onto the beach, bruised but safe, alongside crates of spilled supplies. Before they could gather their bearings, the rattling of bones echoed from the jungle. Out stepped a crew of cursed pirates—tall, ragged skeletons wearing tattered coats and rusted cutlasses, doomed to walk the island forever without feeling warmth or joy.</p>
+
+      <p>The skeleton captain James Becker’s jaw dropped. "Look at this fine plunder!" the skeletal captain rasped, his eye sockets glowing a bright, eerie yellow. "Tie these little fellows up, lads! We’re taking the lot!"</p>
+
+      <!-- First Mate Twinkle Inline Illustration -->
+      <figure class="illustration right">
+        <!-- Replace src with your saved filename/path for Twinkle -->
+        <img src="twinkle.jpg" alt="First Mate Twinkle casting North Pole stardust" />
+      </figure>
+
+      <p>Surrounded by grinning skulls, the elves didn't panic. Instead, First Mate Twinkle reached into his pocket, pulled out a pinch of shimmering North Pole stardust, and blew it into the humid night air.</p>
+
+      <p>As the golden sparkles settled over the pirates, the eerie green glow in their skulls softened into a warm, golden light. For the first time in centuries, the cursed crew felt a strange thump in their hollow ribcages—the warmth of holiday cheer. They looked at the frightened elves, then down at their own rusted swords, and felt a sudden wave of shame.</p>
+
+      <p>"Belay that order," the skeleton captain murmured, sheathing his blade with a soft clatter. "Why take from others when sharing feels twice as rich?"</p>
+
+      <!-- Melody on Trumpet Inline Illustration -->
+      <figure class="illustration left">
+        <!-- Replace src with your saved filename/path for Melody -->
+        <img src="melody.jpg" alt="Melody playing the trumpet by the beach fire" />
+      </figure>
+
+      <p>Instead of a plunder, a party broke out on the beach. The elves broke open casks of ginger beer and baked sweet biscuits over a roaring driftwood fire, while the skeletons played lively sea shanties on an old fiddle accompanied by Melody on trumpet. By midnight, the pirates and elves were laughing like life-long mates.</p>
+
+      <p>At dawn, the skeleton captain stood tall. "Your ship is splintered, Captain Frost, and Christmas waits for no man. Load your cargo onto <em>The Crimson Scurge</em>—we’re sailing north."</p>
+
+      <p>With skeletal hands hauling the ropes and elfin voices calling the wind, the ghostly galleon cut through the Atlantic, outrunning the winter gales. They arrived at the North Pole just in time, unloading every last crate onto the snowy docks. Thanks to a crew of reformed pirates, the workshops hummed to life, and Christmas was saved.</p>
+
+      <p>Santa was impressed by the good nature of the pirates. For he knew that only someone with a true good spirit inside could be changed by Twinkle’s magic dust. So with a touch to his nose, Santa used Christmas magic and released the pirates from their curse, transforming them back to their human forms full of life and love.</p>
+
+      <p class="ending">Christmas always prevails!</p>
+    </div>
+  </article>
+
+</body>
+</html>
