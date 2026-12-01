@@ -1,242 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Christmas Chronicle of the North &amp; the High Seas (1726)</title>
-  <!-- Google Fonts for 1700s / Historical Script & Fell Types -->
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Pinyon+Script&family=Tangerine:wght@700&display=swap" rel="stylesheet" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Christmas Chronicle of the North & the High Seas</title>
+  <!-- Google Fonts: Pinyon Script & Monsieur La Doulaise for 1700s Copperplate/Quill calligraphy -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Monsieur+La+Doulaise&family=Pinyon+Script&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      padding: 40px 20px;
-      background-color: #2b2118;
-      background-image: radial-gradient(circle at center, #3d2e22 0%, #1c150f 100%);
-      font-family: 'IM Fell DW Pica', Georgia, serif;
-      color: #2e1d0f;
+      background-color: #18120d;
+      background-image: radial-gradient(circle at center, #2b2118 0%, #0f0b08 100%);
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      align-items: center;
       min-height: 100vh;
+      padding: 40px 20px;
+      color: #2c1b0e;
+      font-family: 'Pinyon Script', cursive;
     }
 
-    /* Aged Parchment Sheet */
-    .parchment {
+    .parchment-container {
       position: relative;
-      max-width: 820px;
+      max-width: 860px;
       width: 100%;
-      padding: 65px 75px;
-      background-color: #e8d5b5;
-      background-image:
-        radial-gradient(ellipse at center, rgba(255, 248, 231, 0.45) 0%, rgba(196, 164, 118, 0.45) 75%, rgba(128, 92, 52, 0.75) 100%),
-        repeating-linear-gradient(0deg, rgba(139, 90, 43, 0.03) 0px, rgba(139, 90, 43, 0.03) 1px, transparent 1px, transparent 4px);
-      box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.75),
-        inset 0 0 80px rgba(101, 67, 33, 0.55),
-        inset 0 0 20px rgba(62, 39, 18, 0.4);
-      border: 1px solid #9c7a54;
+      padding: 65px 80px;
+      /* Aged, stained parchment background */
+      background-color: #f2e2ba;
+      background-image: 
+        radial-gradient(ellipse at top left, rgba(156, 113, 58, 0.32), transparent 52%),
+        radial-gradient(ellipse at bottom right, rgba(128, 86, 38, 0.42), transparent 58%),
+        radial-gradient(ellipse at center, #f6e9c8 35%, #dfc690 82%, #bfa065 100%);
+      /* Worn vignette edges and deep shadow */
+      box-shadow: 
+        0 24px 60px rgba(0, 0, 0, 0.8),
+        inset 0 0 70px rgba(125, 84, 38, 0.6),
+        inset 0 0 18px rgba(74, 44, 16, 0.75);
+      border: 1px solid #9c7944;
       border-radius: 3px;
+      overflow: hidden;
     }
 
-    /* Decorative Inner Double Border */
-    .parchment::before {
+    /* Fibrous paper grain texture */
+    .parchment-container::before {
       content: "";
       position: absolute;
-      top: 18px;
-      left: 18px;
-      right: 18px;
-      bottom: 18px;
-      border: 2px double rgba(74, 47, 24, 0.45);
+      top: 0; left: 0; right: 0; bottom: 0;
+      opacity: 0.16;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Faint aged water/ink ring stains */
+    .parchment-container::after {
+      content: "";
+      position: absolute;
+      bottom: -50px;
+      left: -40px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, transparent 58%, rgba(133, 91, 42, 0.09) 67%, transparent 74%);
       pointer-events: none;
     }
 
-    /* Title Styling in 1700s Quill Script */
     header {
       text-align: center;
-      margin-bottom: 35px;
-      border-bottom: 1px solid rgba(74, 47, 24, 0.35);
-      padding-bottom: 22px;
+      margin-bottom: 38px;
+      border-bottom: 2px double rgba(74, 44, 18, 0.45);
+      padding-bottom: 24px;
+      position: relative;
+      z-index: 1;
     }
 
     h1 {
-      font-family: 'Pinyon Script', cursive;
+      font-family: 'Monsieur La Doulaise', 'Pinyon Script', cursive;
       font-size: 3.4rem;
-      font-weight: 400;
       line-height: 1.15;
-      margin: 0 0 10px 0;
-      color: #241409;
-      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.3);
+      color: #361c0a;
+      font-weight: normal;
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.35);
+    }
+
+    .title-connector {
+      display: block;
+      font-family: 'Pinyon Script', cursive;
+      font-size: 2.1rem;
+      color: #543118;
+      margin: 2px 0;
     }
 
     .subtitle {
-      font-family: 'IM Fell DW Pica', serif;
+      font-family: 'IM Fell English', serif;
       font-style: italic;
-      font-size: 1.35rem;
+      font-size: 1.1rem;
       letter-spacing: 2px;
-      color: #4a2c16;
-      margin: 0;
+      color: #6b1d14;
+      margin-top: 12px;
     }
 
-    /* Story Text in Flowing 18th-Century Script */
     .story-content {
-      font-family: 'Tangerine', cursive;
-      font-size: 2.15rem;
-      font-weight: 700;
-      line-height: 1.38;
-      color: #26160a;
-      text-align: justify;
+      position: relative;
+      z-index: 1;
+      /* Script fonts require larger sizes and taller line-height to remain easy to read */
+      font-size: 1.75rem;
+      line-height: 1.62;
+      color: #29180b;
     }
 
     .story-content p {
-      margin: 0 0 22px 0;
-      text-indent: 1.5em;
+      margin-bottom: 1.1em;
+      text-indent: 1.4em;
     }
 
+    /* Illuminated calligraphic initial letter */
     .story-content p:first-of-type {
       text-indent: 0;
     }
 
-    /* Illuminated Drop Cap for First Letter */
     .story-content p:first-of-type::first-letter {
-      font-family: 'Pinyon Script', cursive;
-      font-size: 4.8rem;
+      font-family: 'Monsieur La Doulaise', cursive;
       float: left;
-      line-height: 0.75;
-      padding-right: 12px;
-      padding-top: 6px;
-      color: #5c1e16;
+      font-size: 5.2rem;
+      line-height: 0.72;
+      padding-top: 8px;
+      padding-right: 14px;
+      padding-left: 4px;
+      color: #701c14;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
     }
 
-    /* Inline Sepia Illustrations Blended onto Parchment */
-    .illustration {
-      width: 250px;
-      margin: 10px 0 18px 0;
-      padding: 8px;
-      border: 1px solid rgba(92, 58, 33, 0.4);
-      background: rgba(219, 194, 154, 0.35);
-      box-shadow: 2px 3px 8px rgba(46, 29, 15, 0.25);
+    .ship-name {
+      color: #4a230c;
+      text-decoration: italic;
+    }
+
+    .ornament {
+      display: block;
       text-align: center;
+      font-size: 1.5rem;
+      color: #5c3a1e;
+      margin: 18px 0 8px;
+      letter-spacing: 10px;
     }
 
-    .illustration.right {
-      float: right;
-      margin-left: 26px;
-    }
-
-    .illustration.left {
-      float: left;
-      margin-right: 26px;
+    /* Ink sketch drawn directly onto the parchment */
+    .illustration {
+      margin: 10px auto 34px;
+      max-width: 440px;
+      text-align: center;
+      text-indent: 0;
     }
 
     .illustration img {
+      display: block;
       width: 100%;
       height: auto;
-      display: block;
-      /* Sepia tone + multiply blend so white sketch background melts into parchment */
-      filter: sepia(88%) contrast(108%) brightness(93%);
+      /* Transparent sepia line art; multiply lets the ink soak into the paper tone */
       mix-blend-mode: multiply;
+      opacity: 0.92;
     }
 
-    .caption {
-      font-family: 'IM Fell DW Pica', serif;
+    .illustration figcaption {
+      margin-top: 10px;
+      font-family: 'IM Fell English', serif;
       font-style: italic;
-      font-size: 0.95rem;
-      color: #4a2c16;
-      margin-top: 6px;
-      line-height: 1.2;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      color: #5c3a1e;
     }
 
-    .ending {
-      text-align: center !important;
+    .ending-banner {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 2px double rgba(74, 44, 18, 0.45);
+      text-align: center;
+      font-family: 'Monsieur La Doulaise', 'Pinyon Script', cursive;
+      font-size: 3rem;
+      color: #701c14;
       text-indent: 0 !important;
-      font-family: 'Pinyon Script', cursive;
-      font-size: 2.8rem;
-      color: #5c1e16;
-      margin-top: 32px !important;
-      padding-top: 16px;
-      border-top: 1px solid rgba(74, 47, 24, 0.35);
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.3);
     }
 
-    /* Clearfix for floated images */
-    .clearfix::after {
-      content: "";
-      clear: both;
-      display: table;
-    }
-
-    @media (max-width: 650px) {
-      .parchment {
-        padding: 40px 28px;
+    @media (max-width: 680px) {
+      .parchment-container {
+        padding: 40px 26px;
       }
       h1 {
         font-size: 2.5rem;
       }
-      .story-content {
-        font-size: 1.85rem;
+      .title-connector {
+        font-size: 1.7rem;
       }
-      .illustration.right,
-      .illustration.left {
-        float: none;
-        margin: 20px auto;
-        width: 85%;
-        max-width: 280px;
+      .story-content {
+        font-size: 1.45rem;
+        line-height: 1.55;
+      }
+      .ending-banner {
+        font-size: 2.3rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <article class="parchment">
+  <article class="parchment-container">
     <header>
-      <h1>A Christmas Chronicle<br>of the North &amp; the High Seas</h1>
-      <p class="subtitle">Anno Domini 1726</p>
+      <h1>
+        A Christmas Chronicle
+        <span class="title-connector">of the</span>
+        North &amp; the High Seas
+      </h1>
+      <div class="subtitle">Anno Domini 1726</div>
     </header>
 
-    <div class="story-content clearfix">
+    <div class="story-content">
       <p>In the winter of 1726, a crew of Santa’s most adventurous elves set sail for the warm waters of the Caribbean. Their mission was simple: gather rare mahogany wood, sweet vanilla beans, and bright tropical dyes to bring back to the North Pole for that year’s Christmas toys.</p>
 
-      <p>With their wooden schooner, <em>The Candy Cane</em>, packed to the brim, elf Captain Frost turned the wheel north. But just as they cleared the islands, the sky darkened. A monstrous hurricane roared to life, tossing the little ship like a cork before slamming it onto the sandy shores of a fog-shrouded, uncharted island.</p>
+      <p>With their wooden schooner, <span class="ship-name">The Candy Cane</span>, packed to the brim, elf Captain Frost turned the wheel north. But just as they cleared the islands, the sky darkened. A monstrous hurricane roared to life, tossing the little ship like a cork before slamming it onto the sandy shores of a fog-shrouded, uncharted island.</p>
 
       <p>The elves scrambled onto the beach, bruised but safe, alongside crates of spilled supplies. Before they could gather their bearings, the rattling of bones echoed from the jungle. Out stepped a crew of cursed pirates—tall, ragged skeletons wearing tattered coats and rusted cutlasses, doomed to walk the island forever without feeling warmth or joy.</p>
 
       <p>The skeleton captain James Becker’s jaw dropped. "Look at this fine plunder!" the skeletal captain rasped, his eye sockets glowing a bright, eerie yellow. "Tie these little fellows up, lads! We’re taking the lot!"</p>
 
-      <!-- First Mate Twinkle Inline Illustration -->
-      <figure class="illustration right">
-        <!-- Replace src with your saved filename/path for Twinkle -->
-        <img src="twinkle.jpg" alt="First Mate Twinkle casting North Pole stardust" />
-      </figure>
-
       <p>Surrounded by grinning skulls, the elves didn't panic. Instead, First Mate Twinkle reached into his pocket, pulled out a pinch of shimmering North Pole stardust, and blew it into the humid night air.</p>
+
+      <figure class="illustration">
+        <img src="/images/twinkle-sketch.png" width="935" height="1024" alt="Sepia ink sketch of First Mate Twinkle, a small elf in a fur-trimmed winter coat and cap, arms outstretched as sparkling stardust swirls around him" loading="lazy">
+        <figcaption>First Mate Twinkle &amp; his North Pole stardust</figcaption>
+      </figure>
 
       <p>As the golden sparkles settled over the pirates, the eerie green glow in their skulls softened into a warm, golden light. For the first time in centuries, the cursed crew felt a strange thump in their hollow ribcages—the warmth of holiday cheer. They looked at the frightened elves, then down at their own rusted swords, and felt a sudden wave of shame.</p>
 
       <p>"Belay that order," the skeleton captain murmured, sheathing his blade with a soft clatter. "Why take from others when sharing feels twice as rich?"</p>
 
-      <!-- Melody on Trumpet Inline Illustration -->
-      <figure class="illustration left">
-        <!-- Replace src with your saved filename/path for Melody -->
-        <img src="melody.jpg" alt="Melody playing the trumpet by the beach fire" />
-      </figure>
-
       <p>Instead of a plunder, a party broke out on the beach. The elves broke open casks of ginger beer and baked sweet biscuits over a roaring driftwood fire, while the skeletons played lively sea shanties on an old fiddle accompanied by Melody on trumpet. By midnight, the pirates and elves were laughing like life-long mates.</p>
 
-      <p>At dawn, the skeleton captain stood tall. "Your ship is splintered, Captain Frost, and Christmas waits for no man. Load your cargo onto <em>The Crimson Scurge</em>—we’re sailing north."</p>
+      <p>At dawn, the skeleton captain stood tall. "Your ship is splintered, Captain Frost, and Christmas waits for no man. Load your cargo onto <span class="ship-name">The Crimson Scurge</span>—we’re sailing north."</p>
 
       <p>With skeletal hands hauling the ropes and elfin voices calling the wind, the ghostly galleon cut through the Atlantic, outrunning the winter gales. They arrived at the North Pole just in time, unloading every last crate onto the snowy docks. Thanks to a crew of reformed pirates, the workshops hummed to life, and Christmas was saved.</p>
 
       <p>Santa was impressed by the good nature of the pirates. For he knew that only someone with a true good spirit inside could be changed by Twinkle’s magic dust. So with a touch to his nose, Santa used Christmas magic and released the pirates from their curse, transforming them back to their human forms full of life and love.</p>
 
-      <p class="ending">Christmas always prevails!</p>
+      <div class="ornament">&#10087; &#10086; &#10087;</div>
+
+      <p class="ending-banner">Christmas always prevails!</p>
     </div>
   </article>
 
 </body>
 </html>
+<script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b0da6b8aecf55671c3d9dea" data-netlify-site-id="c26f115c-f5ee-4c28-8dfa-c9e240b4ba9b" data-agent-runner-id="6b0da58034c5d53a50dcd617"></script>
